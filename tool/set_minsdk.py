@@ -22,3 +22,17 @@ if not changed:
     print("No minSdk line found - check android/app/build.gradle")
     sys.exit(1)
 print("Set minSdk 23 in:", ", ".join(changed))
+
+
+# Allow network access (fonts / external links). The app itself runs offline.
+manifest = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+if manifest.exists():
+    xml = manifest.read_text()
+    if "android.permission.INTERNET" not in xml:
+        xml = xml.replace(
+            "<application",
+            '<uses-permission android:name="android.permission.INTERNET"/>\n    <application',
+            1,
+        )
+        manifest.write_text(xml)
+        print("Added INTERNET permission")

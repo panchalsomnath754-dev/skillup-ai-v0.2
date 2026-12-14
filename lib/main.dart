@@ -1,36 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
-import 'app_state.dart';
-import 'services/local_store.dart';
-import 'services/repository.dart';
-import 'screens/login_screen.dart';
-import 'screens/main_shell.dart';
-import 'screens/onboarding_screen.dart';
-import 'theme.dart';
-
-/// False when the app runs without Firebase configured (local mode).
-bool firebaseReady = false;
-
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
-  try {
-    await Firebase.initializeApp();
-    // If you ran `flutterfire configure`, use this instead:
-    //   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    // and import 'firebase_options.dart'.
-    firebaseReady = true;
-  } catch (e) {
-    // No google-services.json yet, or no network. The app still works:
-    // everything is stored on the device instead of Firestore.
-    debugPrint('Firebase not configured, running in local mode: $e');
-    firebaseReady = false;
-  }
-
-  await LocalStore.load();
-  AppState.instance.touchStreak();
   runApp(const SkillUpApp());
 }
 
@@ -42,66 +14,61 @@ class SkillUpApp extends StatelessWidget {
     return MaterialApp(
       title: 'SkillUp AI',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      home: const _Gate(),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4F46E5)),
+        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+      ),
+      home: const AppWebView(),
     );
   }
 }
 
-class _Gate extends StatelessWidget {
-  const _Gate();
+/// Hosts the SkillUp AI web app (assets/app.html) in a full-screen WebView.
+/// The HTML is fully self-contained - Tailwind, Chart.js, lucide and confetti
+/// are inlined - so the app works with no internet connection.
+class AppWebView extends StatefulWidget {
+  const AppWebView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    if (!firebaseReady) {
-      // Local mode: no sign-in, straight into the app.
-      return const _UserGate();
-    }
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
-        }
-        if (!snapshot.hasData) return const LoginScreen();
-        return const _UserGate();
-      },
-    );
-  }
+  State<AppWebView> createState() => _AppWebViewState();
 }
 
-class _UserGate extends StatefulWidget {
-  const _UserGate();
-
-  @override
-  State<_UserGate> createState() => _UserGateState();
-}
-
-class _UserGateState extends State<_UserGate> {
-  bool _loaded = false;
+class _AppWebViewState extends State<AppWebView> {
+  late final WebViewController _controller;
 
   @override
   void initState() {
     super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    if (firebaseReady) {
-      await Repository.load();
-    }
-    if (mounted) setState(() => _loaded = true);
+    _controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(const Color(0xFFF8FAFC))
+      ..enableZoom(false)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onNavigationRequest: (NavigationRequest request) {
+            // Keep local asset navigation inside the app; send real links out.
+            if (request.url.startsWith('file://') ||
+                request.url.startsWith('about:') ||
+                request.url.startsWith('data:')) {
+              return NavigationDecision.navigate;
+            }
+            return NavigationDecision.prevent;
+          },
+          onWebResourceError: (WebResourceError error) {
+            debugPrint('WebView error: ${error.description}');
+          },
+        ),
+      )
+      ..loadFlutterAsset('assets/app.html');
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_loaded) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-    final state = AppState.instance;
-    if (state.roadmap == null || !state.profile.isComplete) {
-      return const OnboardingScreen();
-    }
-    return const MainShell();
+    return Scaffold(
+      body: SafeArea(
+        child: WebViewWidget(controller: _controller),
+      ),
+    );
   }
 }

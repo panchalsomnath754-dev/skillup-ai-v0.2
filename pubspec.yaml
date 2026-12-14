@@ -1,7 +1,7 @@
 name: skillup_ai
-description: SkillUp AI — from knowing nothing to building real projects and getting hired.
+description: SkillUp AI — learn skills, build your future. Marathi-first career and learning app.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -9,14 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  # Run these two lines once inside this folder. They add the packages at
-  # versions that match your Flutter SDK, so nothing is pinned by hand:
-  #
-  #   flutter pub add firebase_core firebase_auth cloud_firestore
-  #   flutter pub add http razorpay_flutter
-  #
-  # Only then does `flutter run` work.
+  webview_flutter: ^4.7.0
 
 dev_dependencies:
   flutter_test:
@@ -24,3 +17,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/app.html

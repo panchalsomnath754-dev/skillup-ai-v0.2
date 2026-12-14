@@ -30,9 +30,7 @@ jobs:
           cp -r /tmp/gen/android ./android
 
       - name: Add packages
-        run: |
-          flutter pub add firebase_core firebase_auth cloud_firestore \
-            http razorpay_flutter shared_preferences
+        run: flutter pub add webview_flutter
 
       - name: Raise Android minSdk to 23
         run: python3 tool/set_minsdk.py
