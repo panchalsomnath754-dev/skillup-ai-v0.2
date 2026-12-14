@@ -1,0 +1,26 @@
+name: skillup_ai
+description: SkillUp AI — from knowing nothing to building real projects and getting hired.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Run these two lines once inside this folder. They add the packages at
+  # versions that match your Flutter SDK, so nothing is pinned by hand:
+  #
+  #   flutter pub add firebase_core firebase_auth cloud_firestore
+  #   flutter pub add http razorpay_flutter
+  #
+  # Only then does `flutter run` work.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

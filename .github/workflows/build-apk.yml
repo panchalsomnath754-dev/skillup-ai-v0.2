@@ -1,0 +1,51 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate the Android runner
+        run: |
+          flutter create --platforms=android --project-name skillup_ai --org com.skillupai /tmp/gen
+          cp -r /tmp/gen/android ./android
+
+      - name: Add packages
+        run: |
+          flutter pub add firebase_core firebase_auth cloud_firestore \
+            http razorpay_flutter shared_preferences
+
+      - name: Raise Android minSdk to 23
+        run: python3 tool/set_minsdk.py
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillup-ai-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

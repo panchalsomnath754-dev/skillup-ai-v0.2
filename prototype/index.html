@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b4bff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>SkillUp AI — from zero to job-ready</title>
+<style>
+:root{
+  --bg:#f5f5fb; --card:#fff; --ink:#101223; --muted:#6b7280; --line:#e7e8f2;
+  --p:#5b4bff; --p2:#8b5cf6; --soft:#eeecff; --teal:#0bbfa8; --teal-soft:#e2f8f5;
+  --ok:#12a150; --ok-soft:#e6f7ed; --warn:#b45309; --warn-soft:#fef3c7; --bad:#dc2626;
+  --r:18px; --sh:0 1px 2px rgba(16,18,35,.05),0 10px 26px rgba(16,18,35,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;overscroll-behavior-y:none}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;position:relative}
+header#topbar{position:sticky;top:0;z-index:20;background:rgba(245,245,251,.92);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:10px}
+header#topbar.scrolled{border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:16px;letter-spacing:-.3px}
+.logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#5b4bff,#8b5cf6);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(91,75,255,.35)}
+.logo svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.topmeta{margin-left:auto;font-size:12px;font-weight:700;color:var(--p);background:var(--soft);padding:4px 10px;border-radius:20px}
+main#screen{flex:1;padding:4px 18px calc(100px + env(safe-area-inset-bottom))}
+h1{font-size:25px;line-height:1.18;letter-spacing:-.7px;margin:12px 0 4px}
+h2{font-size:15px;margin:24px 0 10px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+p.sub{color:var(--muted);margin:0 0 16px;font-size:13.5px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);border:1px solid rgba(231,232,242,.8)}
+.muted{color:var(--muted)} .small{font-size:12.5px} .tiny{font-size:11.5px}
+.btn{border:0;background:var(--p);color:#fff;font:inherit;font-weight:700;font-size:14.5px;padding:13px 18px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.975)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--soft);color:var(--p)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal)}
+.btn.danger{background:#fdeaea;color:var(--bad)}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:11px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.iconbtn{border:0;background:transparent;padding:6px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.iconbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input,select,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,75,255,.13)}
+textarea{resize:vertical;min-height:80px;line-height:1.5}
+label.fl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.2px}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+
+/* onboarding */
+.ob{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center;padding:20px 0 30px}
+.ob .obstep{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--p);text-transform:uppercase}
+.ob h1{font-size:27px;margin:10px 0 8px}
+.ob .lead{color:var(--muted);font-size:14px;margin-bottom:22px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:15px;border:1.5px solid var(--line);background:#fff;margin-bottom:9px;cursor:pointer;transition:.15s}
+.opt.on{border-color:var(--p);background:var(--soft);box-shadow:0 0 0 3px rgba(91,75,255,.1)}
+.opt .ic{width:34px;height:34px;border-radius:11px;background:#f1f2f8;display:grid;place-items:center;flex:none;font-weight:800;color:var(--p);font-size:14px}
+.opt.on .ic{background:var(--p);color:#fff}
+.opt .tt{font-weight:650;font-size:14.5px}
+.opt .dd{font-size:12px;color:var(--muted)}
+.bar{height:5px;border-radius:4px;background:#e7e8f2;overflow:hidden;margin-bottom:22px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#5b4bff,#8b5cf6);border-radius:4px;transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(140deg,#5b4bff 0%,#6d4df0 50%,#8b5cf6 100%);color:#fff;border-radius:22px;padding:20px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(91,75,255,.3)}
+.hero:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.09);right:-70px;top:-80px}
+.hero .kick{font-size:11.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:22px;color:#fff;margin:7px 0 3px}
+.hero .sub2{font-size:13px;opacity:.9}
+.prog{margin-top:16px}
+.prog .lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.95;margin-bottom:7px}
+.pbar{height:8px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}
+.pbar>i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .4s}
+
+/* next card */
+.nextcard{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh);border-left:4px solid var(--teal);display:flex;gap:14px;align-items:center}
+.nextcard .k{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--teal);text-transform:uppercase}
+.nextcard .t{font-weight:700;font-size:15px;margin:3px 0 2px;letter-spacing:-.2px}
+.nextcard .d{font-size:12.5px;color:var(--muted)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:#fff;border-radius:15px;padding:13px;box-shadow:var(--sh);border:1px solid rgba(231,232,242,.8)}
+.stat .n{font-size:20px;font-weight:800;letter-spacing:-.6px}
+.stat .l{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+
+/* roadmap */
+.phase{margin-bottom:14px}
+.phase .head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phase .num{width:26px;height:26px;border-radius:9px;background:var(--soft);color:var(--p);display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:none}
+.phase.done .num{background:var(--ok-soft);color:var(--ok)}
+.phase .pt{font-weight:750;font-size:14.5px;letter-spacing:-.2px}
+.phase .pw{font-size:11.5px;color:var(--muted);font-weight:600}
+.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.step:active{transform:scale(.99)}
+.step.done{background:#fbfdfc;border-color:#d6efe1}
+.step .cb{width:23px;height:23px;border-radius:8px;border:2px solid #cbd0e0;flex:none;display:grid;place-items:center;margin-top:1px;background:#fff}
+.step.done .cb{background:var(--ok);border-color:var(--ok)}
+.step .cb svg{width:13px;height:13px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.step.done .cb svg{opacity:1}
+.step .st{font-weight:650;font-size:14px;letter-spacing:-.1px}
+.step.done .st{color:var(--muted);text-decoration:line-through}
+.step .sd{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.badge.proj{background:var(--warn-soft);color:var(--warn)}
+.badge.pro{background:var(--soft);color:var(--p)}
+
+/* chat */
+.chat{padding-bottom:6px}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14px;margin-bottom:9px;line-height:1.45;white-space:pre-wrap}
+.msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{background:var(--p);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.typing{display:inline-flex;gap:4px;padding:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#b9bccd;animation:bl 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.composer{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom));left:0;right:0;max-width:520px;margin:0 auto;padding:8px 18px;background:linear-gradient(to top,var(--bg) 65%,rgba(245,245,251,0))}
+.composer .row2{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:var(--sh)}
+.composer input{border:0;box-shadow:none;padding:8px 0;font-size:14.5px}
+.composer input:focus{box-shadow:none}
+.send{width:40px;height:40px;border-radius:12px;background:var(--p);border:0;display:grid;place-items:center;flex:none;cursor:pointer}
+.send svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* nav */
+nav#tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;max-width:520px;margin:0 auto;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(6px + env(safe-area-inset-bottom))}
+nav#tabbar button{background:none;border:0;font:inherit;color:#9aa1b5;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;cursor:pointer;font-size:10.5px;font-weight:700}
+nav#tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav#tabbar button.active{color:var(--p)}
+
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:50;display:none}
+#sheet.open{display:block}
+#sheet .veil{position:absolute;inset:0;background:rgba(16,18,35,.45);animation:fade .2s}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;animation:up .26s cubic-bezier(.2,.8,.2,1)}
+.grab{width:38px;height:4px;border-radius:3px;background:#dfe2ec;margin:6px auto 14px}
+@keyframes up{from{transform:translateY(34px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.empty{text-align:center;padding:22px 14px;color:var(--muted);font-size:13.5px}
+.empty .big{font-size:15px;color:var(--ink);font-weight:700;margin-bottom:4px}
+.footerstamp{text-align:center;font-size:11px;color:#a2a8ba;padding:24px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--soft);color:var(--p)}
+.pill.g{background:var(--ok-soft);color:var(--ok)}
+.spin{width:34px;height:34px;border:3px solid var(--soft);border-top-color:var(--p);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L12 15.7 6.9 18.4 8 12.8 3.9 8.9l5.6-.7z"/></svg></span>SkillUp AI</div>
+    <span class="topmeta" id="topmeta"></span>
+  </header>
+  <main id="screen"></main>
+  <nav id="tabbar"></nav>
+</div>
+<div id="sheet"><div class="veil" data-act="close-sheet"></div><div class="panel" id="panel"></div></div>
+
+<script>
+"use strict";
+var BUILD="v0.1 prototype · 14 Dec 2026";
+var KEY="skillupai.v1";
+
+/* ---------------- state ---------------- */
+function blank(){return {
+  profile:{name:"",skill:"",level:"",hours:"",goal:""},
+  roadmap:null,
+  done:{},                 /* stepId -> true */
+  streak:0, lastDate:"",
+  chat:[], xp:0
+};}
+var S = load();
+function load(){ try{ var r=localStorage.getItem(KEY); if(!r) return blank(); var p=JSON.parse(r); var b=blank(); return Object.assign(b,p); }catch(e){ return blank(); } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+/* streak */
+(function(){ var t=todayStr(); if(S.lastDate===t) return;
+  var y=new Date(); y.setDate(y.getDate()-1);
+  var ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+  S.streak = (S.lastDate===ys) ? (S.streak||0)+1 : 1; S.lastDate=t; save(); })();
+
+/* ---------------- roadmap library ---------------- */
+/* Each pack: 4 phases x 3 steps. In the real app this comes from the AI API. */
+var LIB = {
+  python:{label:"Python",phases:[
+    {t:"Foundations",w:"Week 1–2",steps:[
+      {t:"Set up Python and run your first script",d:"Install Python, VS Code and run hello world",x:"Install Python 3 and VS Code. Write a file that prints your name and run it in the terminal. Goal: you can create and run a .py file without help."},
+      {t:"Variables, types and strings",d:"Numbers, text, lists and how to use them",x:"Learn int, float, str, list and dict. Write 10 tiny programs: age calculator, name formatter, shopping list. Type them yourself, do not copy-paste."},
+      {t:"If, loops and functions",d:"Make your code decide and repeat",x:"Write a program that checks if a number is prime using a loop, then move that logic into a function with an argument and a return value."}]},
+    {t:"Core skills",w:"Week 3–5",steps:[
+      {t:"Files, errors and modules",d:"Read/write files, handle crashes",x:"Read a text file, count word frequency, write the result to a new file. Wrap the file open in try/except so a missing file does not crash."},
+      {t:"Lists, dicts and comprehensions",d:"Work with real data shapes",x:"Take a list of dicts (students with marks), sort by marks, filter toppers, and build a summary dict — all with comprehensions."},
+      {t:"Classes and objects",d:"Model things with classes",x:"Build a BankAccount class with deposit, withdraw and balance, raising an error on overdraw. Then use it from a small script."}]},
+    {t:"Build real projects",w:"Week 6–8",steps:[
+      {t:"Project 1 — Expense tracker (CLI)",d:"Save data between runs",x:"Store expenses in a JSON file. Add, list and total them from a menu. This is your first complete, usable program.",p:true},
+      {t:"Project 2 — API + charts",d:"Call the internet, draw a chart",x:"Use requests to fetch a public API (weather or crypto), save the data, then plot it with matplotlib. Learn JSON parsing here.",p:true},
+      {t:"Clean code and Git",d:"Make it readable and versioned",x:"Split your project into modules, add a README, and push it to GitHub with meaningful commits."}]},
+    {t:"Get job-ready",w:"Week 9–12",steps:[
+      {t:"Data handling with pandas",d:"The skill most jobs ask for",x:"Load a CSV with pandas, clean missing values, group and summarise, and export the result. This one skill opens analyst roles."},
+      {t:"Portfolio and README",d:"Show, do not tell",x:"Publish 2 projects on GitHub with screenshots and a clear README: problem, how to run, what you learned."},
+      {t:"Apply and interview",d:"Turn practice into offers",x:"Write a one-page resume around your projects, list 10 companies, apply to 5 this week and prepare 5 interview answers."}]}
+  ]},
+  frontend:{label:"Web Development",phases:[
+    {t:"Foundations",w:"Week 1–2",steps:[
+      {t:"HTML structure",d:"Tags, forms, semantic layout",x:"Build a personal profile page with headings, an image, a form and a footer. No CSS yet — structure first."},
+      {t:"CSS layout",d:"Flexbox, spacing, colours",x:"Style the profile page: a card layout, a two-column section with flexbox, and a colour system with 3 shades."},
+      {t:"Responsive design",d:"Look right on a phone",x:"Add media queries so your page works at 360px and at 1200px. Test by resizing the browser."}]},
+    {t:"Core skills",w:"Week 3–5",steps:[
+      {t:"JavaScript basics",d:"Variables, functions, DOM",x:"Make a to-do list that adds and deletes items in the page. Use addEventListener and createElement."},
+      {t:"Fetch and APIs",d:"Load real data",x:"Build a weather or movie search using fetch, async/await and error handling for a failed request."},
+      {t:"Git and deployment",d:"Put it online",x:"Push to GitHub and deploy on Netlify or Vercel. You now have a live link to share."}]},
+    {t:"Build real projects",w:"Week 6–8",steps:[
+      {t:"Project 1 — Dashboard UI",d:"A real-looking app screen",x:"Build a responsive dashboard with a sidebar, stat cards and a data table. Use a CSS grid layout.",p:true},
+      {t:"Project 2 — React app",d:"Components and state",x:"Rebuild the to-do list in React with components, useState and a clean folder structure.",p:true},
+      {t:"Polish and accessibility",d:"Details that get you hired",x:"Add keyboard focus states, alt text, loading states and empty states to your app."}]},
+    {t:"Get job-ready",w:"Week 9–12",steps:[
+      {t:"Portfolio site",d:"One link that sells you",x:"Build a portfolio page listing 3 projects with live links, screenshots and a short case note each."},
+      {t:"Interview questions",d:"Explain your own code",x:"Prepare answers on flexbox vs grid, event handling, and how you debug a broken layout."},
+      {t:"Apply widely",d:"Volume with quality",x:"Apply to 5 frontend roles a week, and ask for feedback on every rejection."}]}
+  ]},
+  flutter:{label:"Flutter",phases:[
+    {t:"Foundations",w:"Week 1–2",steps:[
+      {t:"Install and run",d:"Flutter SDK, emulator, first app",x:"Install Flutter, run the counter app on an emulator, and change the UI. Understand hot reload."},
+      {t:"Widgets and layout",d:"Rows, columns, containers",x:"Rebuild a login screen using Column, Padding, Container and Expanded. No packages yet."},
+      {t:"State basics",d:"setState and forms",x:"Build a form with validation that shows entered values after submit using setState."}]},
+    {t:"Core skills",w:"Week 3–5",steps:[
+      {t:"Navigation and lists",d:"Multiple screens",x:"Build a 3-screen app: list screen, detail screen, settings screen. Pass data between them."},
+      {t:"Async and APIs",d:"Load data from the internet",x:"Fetch JSON with http, show a loading spinner, handle errors, and render a list with ListView.builder."},
+      {t:"Firebase setup",d:"Auth and Firestore",x:"Add firebase_core and firebase_auth, sign in with email, and store one document per user in Firestore."}]},
+    {t:"Build real projects",w:"Week 6–8",steps:[
+      {t:"Project 1 — Habit tracker",d:"Local storage + nice UI",x:"A habit app with a daily check-off, a streak counter and data saved locally.",p:true},
+      {t:"Project 2 — Cloud app",d:"Full backend",x:"A notes app with Firebase Auth, Firestore, and offline support. Publish it as an APK.",p:true},
+      {t:"Design polish",d:"Make it feel native",x:"Add a proper theme, dark mode, safe areas and smooth page transitions."}]},
+    {t:"Get job-ready",w:"Week 9–12",steps:[
+      {t:"Publish on Play Store",d:"Ship something real",x:"Create a developer account, sign the APK, and publish one app with screenshots and a description."},
+      {t:"Portfolio and code review",d:"Show your structure",x:"Put both apps on GitHub with a README, folder structure explanation and a GIF demo."},
+      {t:"Interview prep",d:"Flutter specifics",x:"Prepare answers on stateless vs stateful widgets, keys, and how state management works."}]}
+  ]},
+  data:{label:"Data Analytics",phases:[
+    {t:"Foundations",w:"Week 1–2",steps:[
+      {t:"Spreadsheets first",d:"The tool every job uses",x:"Take a public dataset, clean duplicates, add pivot tables and build 3 charts in Google Sheets."},
+      {t:"SQL basics",d:"SELECT, WHERE, GROUP BY",x:"Use a free SQL playground: query one table, filter rows, group and aggregate. Write 15 queries."},
+      {t:"Joins",d:"Combine tables",x:"Join two tables on a key and produce a summary table. Understand inner vs left join."}]},
+    {t:"Core skills",w:"Week 3–5",steps:[
+      {t:"Python for data",d:"pandas basics",x:"Load a CSV with pandas, handle missing values, group and export a cleaned file."},
+      {t:"Visualisation",d:"Charts that say something",x:"Build 5 charts from your cleaned data in matplotlib or a BI tool, each with a one-line insight."},
+      {t:"Statistics you will use",d:"Averages, spread, correlation",x:"Compute mean, median, distribution and correlation on a real dataset and explain what they mean."}]},
+    {t:"Build real projects",w:"Week 6–8",steps:[
+      {t:"Project 1 — Cleaning report",d:"End-to-end analysis",x:"Take a messy public dataset and produce a cleaned file plus a short findings write-up.",p:true},
+      {t:"Project 2 — Dashboard",d:"Something a manager would use",x:"Build a 1-page dashboard in Power BI, Looker Studio or Tableau with filters and 4 charts.",p:true},
+      {t:"Tell the story",d:"Insight over charts",x:"Write a 1-page summary: the question, the data, 3 findings, and one recommendation."}]},
+    {t:"Get job-ready",w:"Week 9–12",steps:[
+      {t:"Portfolio",d:"Two projects, one link",x:"Host your notebooks on GitHub and link the live dashboard. Add screenshots to your resume."},
+      {t:"Case practice",d:"Think out loud",x:"Practise 5 case questions: metric drops, A/B results, defining a success metric."},
+      {t:"Apply",d:"Analyst roles",x:"Apply to 5 analyst or MIS roles a week and track every application."}]}
+  ]},
+  design:{label:"UI/UX Design",phases:[
+    {t:"Foundations",w:"Week 1–2",steps:[
+      {t:"Learn the tool",d:"Figma basics",x:"Learn frames, auto-layout, components and styles in Figma. Recreate one screen from a popular app."},
+      {t:"Visual principles",d:"Spacing, type, colour",x:"Rebuild that screen with a 8pt spacing grid, a 3-size type scale and a 4-colour palette."},
+      {t:"Copy a flow",d:"Learn by replicating",x:"Design a 3-screen signup flow exactly like an app you admire. Compare side by side."}]},
+    {t:"Core skills",w:"Week 3–5",steps:[
+      {t:"UX research basics",d:"Ask before you draw",x:"Interview 3 people about one problem. Write down their exact words and 3 insights."},
+      {t:"Wireframes and flows",d:"Structure before style",x:"Sketch a user flow for a booking app, then build low-fidelity wireframes in Figma."},
+      {t:"Prototyping",d:"Make it clickable",x:"Turn the wireframes into a clickable prototype with 5 linked screens."}]},
+    {t:"Build real projects",w:"Week 6–8",steps:[
+      {t:"Project 1 — App redesign",d:"Case study material",x:"Redesign one screen of a real app: show the old version, the problems, your version, and why.",p:true},
+      {t:"Project 2 — Full product",d:"End-to-end",x:"Design a complete small product: research, flow, 8 screens, prototype and a design system.",p:true},
+      {t:"Get feedback",d:"Test with real users",x:"Run the prototype with 3 people, note where they hesitate, and fix the top 2 issues."}]},
+    {t:"Get job-ready",w:"Week 9–12",steps:[
+      {t:"Case studies",d:"The only portfolio that works",x:"Write 2 case studies: problem, research, decisions, outcome. Lead with the problem, not the screens."},
+      {t:"Portfolio site",d:"Present it well",x:"Publish on Behance or a simple site, with short captions on every screen."},
+      {t:"Apply",d:"Design roles and freelance",x:"Apply to 5 roles a week and take 1 small freelance job to build proof."}]}
+  ]},
+  marketing:{label:"Digital Marketing",phases:[
+    {t:"Foundations",w:"Week 1–2",steps:[
+      {t:"Know the channels",d:"Search, social, email",x:"Write a one-page summary of how SEO, ads, social and email each bring customers. Use real brand examples."},
+      {t:"Audience and offer",d:"Who and why",x:"Pick one product and write its ideal customer, their problem, and your one-line offer."},
+      {t:"Content basics",d:"Writing that converts",x:"Write 5 posts for that audience: 3 useful, 1 story, 1 offer. Keep each under 120 words."}]},
+    {t:"Core skills",w:"Week 3–5",steps:[
+      {t:"SEO fundamentals",d:"Be found",x:"Pick a keyword with low competition, write a 700-word page for it, and add title, meta and headings."},
+      {t:"Paid ads",d:"Small budget, real numbers",x:"Set up a campaign with ₹500 budget, write 3 ad variants, and read the CTR and CPC after 3 days."},
+      {t:"Analytics",d:"Measure everything",x:"Install analytics on a page, set one conversion goal, and learn to read sources and drop-off."}]},
+    {t:"Build real projects",w:"Week 6–8",steps:[
+      {t:"Project 1 — Grow one page",d:"Real traffic",x:"Run a page or profile for 3 weeks with 3 posts a week. Record follower and traffic growth.",p:true},
+      {t:"Project 2 — Full campaign",d:"Plan to report",x:"Build a campaign plan: goal, audience, channel, budget, content calendar, and results.",p:true},
+      {t:"Email and retention",d:"The cheap channel",x:"Set up a 3-email welcome sequence in a free tool and measure open rate."}]},
+    {t:"Get job-ready",w:"Week 9–12",steps:[
+      {t:"Case study",d:"Numbers, not adjectives",x:"Write one case study with before/after numbers and the exact steps you took."},
+      {t:"Freelance first",d:"Earn while you learn",x:"Take one small paid project — a page, a campaign or a social setup — for a local business."},
+      {t:"Apply",d:"Marketing roles",x:"Apply to 5 roles a week with your case study attached."}]}
+  ]}
+};
+var GENERIC={label:"your skill",phases:[
+  {t:"Foundations",w:"Week 1–2",steps:[
+    {t:"Understand the landscape",d:"What this skill is and where it is used",x:"Spend 2 hours mapping the field: what people actually do with this skill, which roles use it, and what tools are standard. Write a half page in your own words."},
+    {t:"Set up your tools",d:"Get the basics working",x:"Install or sign up for the standard tool for this skill and complete one tiny task end to end. The goal is a working setup, not perfection."},
+    {t:"Learn the core vocabulary",d:"Speak the language",x:"List 20 terms people in this field use daily and write a one-line definition for each. This alone makes tutorials much easier to follow."}]},
+  {t:"Core skills",w:"Week 3–5",steps:[
+    {t:"Practice the fundamentals daily",d:"30 focused minutes",x:"Pick the 3 most used techniques in this skill and practise them daily for two weeks. Keep a short log of what you did each day."},
+    {t:"Follow one structured course",d:"Depth over random videos",x:"Choose ONE course and finish it before starting another. Take notes and redo every exercise yourself."},
+    {t:"Copy a real example",d:"Reverse-engineer quality work",x:"Find one strong example of work in this field and rebuild it yourself. Compare honestly with the original."}]},
+  {t:"Build real projects",w:"Week 6–8",steps:[
+    {t:"Project 1 — small and finished",d:"Done beats perfect",x:"Build the smallest complete version of something real. Finish it, even if it is simple.",p:true},
+    {t:"Project 2 — with a real user",d:"Feedback changes everything",x:"Make something one other person actually uses or reviews. Write down their 3 main comments.",p:true},
+    {t:"Document your work",d:"Proof you can show",x:"Write up what you built, what you learned and what you would do differently. This becomes your portfolio entry."}]},
+  {t:"Get job-ready",w:"Week 9–12",steps:[
+    {t:"Build your proof page",d:"One link",x:"Collect your 2 projects with screenshots and short write-ups into one page you can send to anyone."},
+    {t:"Practise explaining it",d:"Interviews are storytelling",x:"Prepare 5 answers: what you can do, a project you finished, a problem you solved, why this field, and what you are learning next."},
+    {t:"Apply and ask for feedback",d:"Iterate like a product",x:"Apply to 5 relevant openings this week and ask every rejection for one line of feedback."}]}
+]};
+
+function pickPack(skill){
+  var s=(skill||"").toLowerCase();
+  if(/python/.test(s)) return LIB.python;
+  if(/web|front|html|css|react|javascript|js\b/.test(s)) return LIB.frontend;
+  if(/flutter|dart|android|ios|mobile/.test(s)) return LIB.flutter;
+  if(/data|analytics|sql|excel|bi\b/.test(s)) return LIB.data;
+  if(/design|ui|ux|figma/.test(s)) return LIB.design;
+  if(/market|seo|social|ads|brand/.test(s)) return LIB.marketing;
+  return GENERIC;
+}
+function buildRoadmap(skill,hours){
+  var pack=pickPack(skill);
+  var phases=pack.phases.map(function(p,i){
+    return {id:"p"+i, t:p.t, w:p.w, steps:p.steps.map(function(st,j){
+      return {id:"p"+i+"s"+j, t:st.t, d:st.d, x:st.x, p:!!st.p};
+    })};
+  });
+  var total=0; phases.forEach(function(p){ total+=p.steps.length; });
+  return {skill:skill||pack.label, phases:phases, total:total, hours:hours||"5"};
+}
+
+/* ---------------- progress ---------------- */
+function allSteps(){ if(!S.roadmap) return []; var out=[]; S.roadmap.phases.forEach(function(p){ p.steps.forEach(function(s){ out.push(s); }); }); return out; }
+function doneCount(){ return allSteps().filter(function(s){ return S.done[s.id]; }).length; }
+function pct(){ var t=allSteps().length; return t? Math.round(doneCount()/t*100):0; }
+function nextStep(){ var a=allSteps(); for(var i=0;i<a.length;i++){ if(!S.done[a[i].id]) return a[i]; } return null; }
+function phaseDone(p){ return p.steps.every(function(s){ return S.done[s.id]; }); }
+
+/* ---------------- icons ---------------- */
+var I={
+  home:'<path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  map:'<path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z"/><path d="M9 4v14M15 6.5v14"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  check:'<path d="M4 12l5 5L20 6"/>',
+  send:'<path d="M4 12l16-8-6 16-3-6-7-2z"/>',
+  back:'<path d="M15 6l-6 6 6 6"/>',
+  spark:'<path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L12 15.7 6.9 18.4 8 12.8 3.9 8.9l5.6-.7z"/>'
+};
+function icon(n){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>'; }
+
+/* ---------------- app shell ---------------- */
+var tab="home";
+var OB={step:0, skill:"", level:"", hours:"", goal:""};
+
+function render(){
+  var scr=document.getElementById("screen");
+  var nav=document.getElementById("tabbar");
+  if(!S.roadmap){
+    nav.innerHTML=""; nav.style.display="none";
+    scr.innerHTML=obScreen();
+    document.getElementById("topmeta").textContent="";
+    window.scrollTo(0,0);
+    return;
+  }
+  nav.style.display="grid";
+  scr.innerHTML=(SCREENS[tab]||screenHome)();
+  nav.innerHTML=[["home","Home","home"],["roadmap","Roadmap","map"],["mentor","Mentor","chat"],["you","You","me"]].map(function(t){
+    return '<button class="'+(t[0]===tab?"active":"")+'" data-act="go" data-tab="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></button>';
+  }).join("");
+  document.getElementById("topmeta").textContent=(S.streak||0)+" day streak";
+  window.scrollTo(0,0);
+}
+
+/* ---------------- onboarding ---------------- */
+function obScreen(){
+  var p=OB.step, h='<div class="ob">';
+  h+='<div class="bar"><i style="width:'+((p+1)/3*100)+'%"></i></div>';
+  h+='<div class="obstep">Step '+(p+1)+' of 3</div>';
+  if(p===0){
+    h+='<h1>What do you want to learn?</h1><p class="lead">Pick one skill. SkillUp AI will build a week-by-week roadmap from zero to job-ready.</p>';
+    var opts=[["Python","Coding · beginner friendly"],["Web Development","HTML, CSS, JavaScript"],["Flutter","Build mobile apps"],["Data Analytics","Excel, SQL, dashboards"],["UI/UX Design","Figma, research, prototyping"],["Digital Marketing","SEO, ads, content"]];
+    opts.forEach(function(o){
+      h+='<div class="opt '+(OB.skill===o[0]?"on":"")+'" data-act="ob-skill" data-v="'+o[0]+'"><div class="ic">'+o[0].charAt(0)+'</div><div><div class="tt">'+o[0]+'</div><div class="dd">'+o[1]+'</div></div></div>';
+    });
+    h+='<label class="fl">Something else?</label><input id="ob-custom" placeholder="Type any skill" value="'+(OB.skill&&opts.map(function(o){return o[0];}).indexOf(OB.skill)<0?esc(OB.skill):"")+'">';
+    h+='<button class="btn block" style="margin-top:20px" data-act="ob-next"'+(OB.skill?"":" disabled")+'>Continue</button>';
+  }
+  if(p===1){
+    h+='<h1>Where are you right now?</h1><p class="lead">Be honest — the roadmap adjusts to your starting point.</p>';
+    [["Absolute beginner","Never tried it"],["Know the basics","Done a tutorial or two"],["Some experience","Built a small project"],["Intermediate","Comfortable, want depth"]].forEach(function(o){
+      h+='<div class="opt '+(OB.level===o[0]?"on":"")+'" data-act="ob-level" data-v="'+o[0]+'"><div class="ic">'+(o[0]==="Absolute beginner"?"0":"1")+'</div><div><div class="tt">'+o[0]+'</div><div class="dd">'+o[1]+'</div></div></div>';
+    });
+    h+='<button class="btn block" style="margin-top:20px" data-act="ob-next"'+(OB.level?"":" disabled")+'>Continue</button>';
+    h+='<button class="btn line block" style="margin-top:9px" data-act="ob-back">Back</button>';
+  }
+  if(p===2){
+    h+='<h1>Time and goal</h1><p class="lead">How much can you give it each week, and what are you aiming for?</p>';
+    h+='<label class="fl">Hours per week</label><div style="display:flex;gap:8px">';
+    ["3","5","10","15+"].forEach(function(v){ h+='<button class="btn '+(OB.hours===v?"":"line")+'" style="flex:1;padding:12px 0" data-act="ob-hours" data-v="'+v+'">'+v+'</button>'; });
+    h+='</div>';
+    h+='<label class="fl">Your goal</label>';
+    [["Get a job","Job-ready in 3 months"],["Build projects","Portfolio over certificates"],["Just curious","Learn at my own pace"]].forEach(function(o){
+      h+='<div class="opt '+(OB.goal===o[0]?"on":"")+'" data-act="ob-goal" data-v="'+o[0]+'"><div class="ic">'+o[0].charAt(0)+'</div><div><div class="tt">'+o[0]+'</div><div class="dd">'+o[1]+'</div></div></div>';
+    });
+    h+='<label class="fl">Your name</label><input id="ob-name" placeholder="Somnath" value="'+esc(S.profile.name)+'">';
+    h+='<button class="btn block" style="margin-top:20px" data-act="ob-finish"'+(OB.hours&&OB.goal?"":" disabled")+'>Build my roadmap</button>';
+    h+='<button class="btn line block" style="margin-top:9px" data-act="ob-back">Back</button>';
+  }
+  h+='<div class="footerstamp">'+BUILD+'</div></div>';
+  return h;
+}
+
+/* ---------------- screens ---------------- */
+function screenHome(){
+  var n=nextStep(), pc=pct(), d=doneCount(), tot=allSteps().length;
+  var name=S.profile.name?S.profile.name.split(" ")[0]:"there";
+  var h='<div class="hero">'
+    +'<div class="kick">'+greet()+'</div>'
+    +'<h1>'+esc(name)+', keep going</h1>'
+    +'<div class="sub2">'+esc(S.roadmap.skill)+' · '+(S.profile.goal||"job-ready")+' · '+(S.profile.hours||"5")+' h/week</div>'
+    +'<div class="prog"><div class="lbl"><span>'+d+' of '+tot+' steps done</span><span>'+pc+'%</span></div><div class="pbar"><i style="width:'+pc+'%"></i></div></div>'
+    +'</div>';
+  h+='<h2>Your next step</h2>';
+  if(n){
+    h+='<div class="nextcard"><div style="flex:1"><div class="k">'+(n.p?"Project step":"Up next")+'</div><div class="t">'+esc(n.t)+'</div><div class="d">'+esc(n.d)+'</div></div>'
+      +'<button class="btn sm" data-act="open-step" data-id="'+n.id+'">Start</button></div>';
+  } else {
+    h+='<div class="card" style="text-align:center"><div style="font-size:15px;font-weight:750;margin-bottom:4px">Roadmap complete</div><div class="small muted">Every step is done. Time to apply and keep building.</div></div>';
+  }
+  h+='<div class="stats">'
+    +'<div class="stat"><div class="n">'+S.streak+'</div><div class="l">Day streak</div></div>'
+    +'<div class="stat"><div class="n">'+allSteps().filter(function(s){return s.p&&S.done[s.id];}).length+'</div><div class="l">Projects</div></div>'
+    +'<div class="stat"><div class="n">'+Math.round(pc*0.12)+'</div><div class="l">Weeks in</div></div>'
+    +'</div>';
+  h+='<h2>This week</h2><div class="card">'+weekPlan()+'</div>';
+  h+='<h2>Tip from your mentor</h2><div class="card" style="border-left:4px solid var(--p)"><div class="small">'+esc(tip())+'</div><button class="btn ghost sm" style="margin-top:12px" data-act="go" data-tab="mentor">Ask the mentor</button></div>';
+  h+='<div class="footerstamp">'+BUILD+'</div>';
+  return h;
+}
+function weekPlan(){
+  var a=allSteps().filter(function(s){return !S.done[s.id];}).slice(0,3);
+  if(!a.length) return '<div class="small muted">Nothing left in the roadmap. Add a new skill from the You tab.</div>';
+  return a.map(function(s){
+    return '<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center">'
+      +'<div style="width:6px;height:6px;border-radius:50%;background:var(--p);flex:none"></div>'
+      +'<div style="flex:1;font-size:13.5px;font-weight:600">'+esc(s.t)+'</div></div>';
+  }).join("").replace(/border-bottom:1px solid var\(--line\);align-items:center">$/,"");
+}
+function tip(){
+  var t=[
+    "Do not watch three tutorials in a row. Watch one, then build the thing yourself with it closed.",
+    "Thirty focused minutes daily beats a five-hour Sunday. Your streak is the real skill.",
+    "If you are stuck for more than 20 minutes, write down the exact question and move on. Come back with fresh eyes.",
+    "Finished beats perfect. A small finished project teaches more than a big unfinished one.",
+    "Explain what you learned out loud to a friend. Whatever you cannot explain, you do not know yet."
+  ];
+  return t[(doneCount())%t.length];
+}
+function greet(){ var h=new Date().getHours(); return h<12?"Good morning":h<17?"Good afternoon":"Good evening"; }
+
+function screenRoadmap(){
+  var h='<h1>Your roadmap</h1><p class="sub">'+esc(S.roadmap.skill)+' · '+allSteps().length+' steps · built for '+(S.profile.hours||"5")+' hours a week.</p>';
+  h+='<div class="card" style="margin-bottom:18px;display:flex;gap:12px;align-items:center">'
+    +'<div style="flex:1"><div style="font-weight:750;font-size:14px">'+pct()+'% complete</div><div class="small muted">'+doneCount()+' of '+allSteps().length+' steps</div></div>'
+    +'<button class="btn ghost sm" data-act="regen">Regenerate</button></div>';
+  S.roadmap.phases.forEach(function(p,i){
+    var pd=phaseDone(p);
+    h+='<div class="phase '+(pd?"done":"")+'"><div class="head"><div class="num">'+(pd?"✓":(i+1))+'</div><div><div class="pt">'+esc(p.t)+'</div><div class="pw">'+esc(p.w)+'</div></div></div>';
+    p.steps.forEach(function(s){
+      var on=!!S.done[s.id];
+      h+='<div class="step '+(on?"done":"")+'" data-act="open-step" data-id="'+s.id+'">'
+        +'<div class="cb">'+icon("check")+'</div>'
+        +'<div style="flex:1"><div class="st">'+esc(s.t)+(s.p?'<span class="badge proj">Project</span>':'')+'</div><div class="sd">'+esc(s.d)+'</div></div>'
+        +'</div>';
+    });
+    h+='</div>';
+  });
+  h+='<div class="footerstamp">'+BUILD+'</div>';
+  return h;
+}
+
+function screenMentor(){
+  var h='<h1>Mentor</h1><p class="sub">Stuck? Ask anything about '+esc(S.roadmap.skill)+'.</p>';
+  h+='<div class="chat" id="chat">';
+  if(!S.chat.length){
+    h+='<div class="msg ai">Hi'+(S.profile.name?" "+esc(S.profile.name.split(" ")[0]):"")+'. I am your '+esc(S.roadmap.skill)+' mentor. Ask me about your next step, a project idea, or how to stay consistent.</div>';
+  }
+  S.chat.forEach(function(m){ h+='<div class="msg '+(m.r==="me"?"me":"ai")+'">'+esc(m.t)+'</div>'; });
+  h+='</div><div style="height:90px"></div><div class="footerstamp">'+BUILD+'</div></div>';
+  h+='<div class="composer"><div class="row2"><input id="msg" placeholder="Ask your mentor…" autocomplete="off"><button class="send" data-act="send">'+icon("send")+'</button></div></div>';
+  return h;
+}
+
+function screenYou(){
+  var h='<h1>You</h1><p class="sub">Your plan, your progress, your settings.</p>';
+  h+='<div class="card"><div style="display:flex;align-items:center;gap:14px">'
+    +'<div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#5b4bff,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px">'+esc((S.profile.name||"S").charAt(0).toUpperCase())+'</div>'
+    +'<div style="flex:1"><div style="font-weight:750;font-size:16px">'+esc(S.profile.name||"Your name")+'</div><div class="small muted">'+esc(S.profile.level||"Beginner")+' · '+esc(S.profile.goal||"Job-ready")+'</div></div></div>'
+    +'<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">'
+    +'<div class="small muted">Learning</div><div style="font-weight:700;margin-bottom:10px">'+esc(S.roadmap.skill)+'</div>'
+    +'<div class="small muted">Weekly time</div><div style="font-weight:700">'+(S.profile.hours||"5")+' hours</div></div>';
+  h+='<h2>Progress</h2><div class="stats">'
+    +'<div class="stat"><div class="n">'+pct()+'%</div><div class="l">Complete</div></div>'
+    +'<div class="stat"><div class="n">'+S.streak+'</div><div class="l">Streak</div></div>'
+    +'<div class="stat"><div class="n">'+doneCount()+'</div><div class="l">Steps done</div></div></div>';
+
+  h+='<h2>SkillUp Pro</h2><div class="card" style="background:linear-gradient(135deg,#101223,#2b2350);color:#fff;border:0">'
+    +'<div style="font-weight:800;font-size:16px;margin-bottom:4px">Unlock the full mentor</div>'
+    +'<div class="small" style="opacity:.8;margin-bottom:14px">Unlimited AI chat, code review on your projects and a resume review. ₹199/month.</div>'
+    +'<button class="btn" style="background:#fff;color:#101223" data-act="pay">Upgrade with Razorpay</button></div>';
+
+  h+='<h2>Settings</h2><div class="card">'
+    +'<button class="btn line block" style="margin-bottom:9px" data-act="regen">Rebuild my roadmap</button>'
+    +'<button class="btn line block" style="margin-bottom:9px" data-act="export">Export my data</button>'
+    +'<button class="btn danger block" data-act="reset">Start over</button></div>';
+  h+='<div class="footerstamp">SkillUp AI '+BUILD+'</div>';
+  return h;
+}
+
+var SCREENS={home:screenHome, roadmap:screenRoadmap, mentor:screenMentor, you:screenYou};
+
+/* ---------------- step sheet ---------------- */
+function findStep(id){ var a=allSteps(); for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
+function openStep(id){
+  var s=findStep(id); if(!s) return;
+  var on=!!S.done[id];
+  var ph=S.roadmap.phases.filter(function(p){ return p.steps.some(function(x){return x.id===id;}); })[0];
+  var h='<div style="font-size:11px;font-weight:800;letter-spacing:1px;color:var(--p);text-transform:uppercase">'+esc(ph?ph.t:"Step")+'</div>'
+    +'<div style="font-size:20px;font-weight:800;letter-spacing:-.4px;margin:6px 0 4px">'+esc(s.t)+'</div>'
+    +'<div class="small muted" style="margin-bottom:16px">'+esc(s.d)+'</div>'
+    +(s.p?'<span class="pill" style="margin-bottom:12px">Project step</span>':'')
+    +'<div class="card" style="background:#fafaff;box-shadow:none"><div style="font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin-bottom:6px">Do this</div><div style="font-size:14px;line-height:1.55">'+esc(s.x)+'</div></div>'
+    +'<button class="btn '+(on?"line":"teal")+' block" style="margin-top:18px" data-act="toggle-step" data-id="'+id+'">'+(on?"Mark as not done":"Mark complete")+'</button>'
+    +'<button class="btn ghost block" style="margin-top:9px" data-act="ask-about" data-id="'+id+'">Ask the mentor about this</button>'
+    +'<button class="btn line block" style="margin-top:9px" data-act="close-sheet">Close</button>';
+  openSheet(h);
+}
+
+/* ---------------- mentor brain (demo) ---------------- */
+function mentorReply(q){
+  var s=q.toLowerCase();
+  var step=nextStep();
+  if(/project|portfolio|idea/.test(s)) return "Build small and finish it. Your next project step is \""+(step?step.t:"your roadmap project")+"\". Keep it to one clear feature, put it on GitHub, and write 5 lines on what it does and what you learned.";
+  if(/stuck|confus|lost|hard|difficult|give up/.test(s)) return "That feeling usually means the jump was too big, not that you are bad at this. Go one step back, redo the last small exercise with the tutorial closed, and give it 30 minutes. If it is still stuck after that, ask me the exact line you are on.";
+  if(/time|busy|schedule|consistent|habit/.test(s)) return "With "+(S.profile.hours||"5")+" hours a week, block 45 minutes on 5 days rather than one long session. Same time daily. Streaks beat marathons — you are on day "+S.streak+".";
+  if(/job|interview|resume|hire|salary/.test(s)) return "For your first role: two finished projects, a one-page resume, and 5 applications a week. Most beginners apply to 10 places and stop — volume plus a clear portfolio is what moves the needle.";
+  if(/python|flutter|react|sql|design|market/.test(s)) return "For "+S.roadmap.skill+", the order that works is: fundamentals → one structured course → two real projects → apply. Your roadmap already follows that order, so just do the next step.";
+  if(/thank/.test(s)) return "Anytime. Go finish the next step — that is the part that changes things.";
+  return "Good question. Here is how I would approach it: break it into the smallest next action you can finish today, do it, then tell me what happened. Your next step right now is \""+(step?step.t:"finish the roadmap")+"\".";
+}
+
+/* ---------------- sheet ---------------- */
+var sheet=document.getElementById("sheet"), panel=document.getElementById("panel");
+function openSheet(html){ panel.innerHTML='<div class="grab"></div>'+html; sheet.classList.add("open"); document.body.style.overflow="hidden"; }
+function closeSheet(){ sheet.classList.remove("open"); document.body.style.overflow=""; panel.innerHTML=""; }
+function toast(m){
+  var t=document.createElement("div"); t.textContent=m;
+  t.style.cssText="position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#101223;color:#fff;font-size:13px;font-weight:700;padding:10px 18px;border-radius:22px;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.28);max-width:80%;text-align:center";
+  document.body.appendChild(t);
+  setTimeout(function(){ t.style.transition="opacity .3s"; t.style.opacity="0"; },1500);
+  setTimeout(function(){ t.remove(); },1850);
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-act]"); if(!el) return;
+  var a=el.dataset.act, id=el.dataset.id, v=el.dataset.v;
+
+  if(a==="go"){ tab=el.dataset.tab; render(); return; }
+  if(a==="close-sheet"){ closeSheet(); return; }
+
+  /* onboarding */
+  if(a==="ob-skill"){ OB.skill=v; render(); return; }
+  if(a==="ob-level"){ OB.level=v; render(); return; }
+  if(a==="ob-hours"){ OB.hours=v; render(); return; }
+  if(a==="ob-goal"){ OB.goal=v; render(); return; }
+  if(a==="ob-back"){ OB.step=Math.max(0,OB.step-1); render(); return; }
+  if(a==="ob-next"){
+    if(OB.step===0){
+      var c=document.getElementById("ob-custom");
+      if(c && c.value.trim()) OB.skill=c.value.trim();
+      if(!OB.skill){ toast("Pick a skill first"); return; }
+    }
+    OB.step=Math.min(2,OB.step+1); render(); return;
+  }
+  if(a==="ob-finish"){
+    var n=document.getElementById("ob-name");
+    S.profile={name:(n&&n.value.trim())||"",skill:OB.skill,level:OB.level,hours:OB.hours,goal:OB.goal};
+    generateRoadmap(); return;
+  }
+
+  /* roadmap */
+  if(a==="open-step"){ openStep(id); return; }
+  if(a==="toggle-step"){
+    if(S.done[id]) delete S.done[id]; else S.done[id]=true;
+    save(); closeSheet(); render();
+    toast(S.done[id]?"Step complete":"Marked as not done");
+    return;
+  }
+  if(a==="ask-about"){
+    var st=findStep(id); closeSheet(); tab="mentor";
+    if(st){ S.chat.push({r:"me",t:"How do I do this step: "+st.t+"?"}); S.chat.push({r:"ai",t:mentorReply(st.t+" how")}); save(); }
+    render(); return;
+  }
+  if(a==="regen"){ generateRoadmap(); return; }
+
+  /* mentor */
+  if(a==="send"){
+    var inp=document.getElementById("msg");
+    var txt=inp?inp.value.trim():"";
+    if(!txt) return;
+    S.chat.push({r:"me",t:txt}); save();
+    var chat=document.getElementById("chat");
+    if(chat){
+      chat.innerHTML+= '<div class="msg me">'+esc(txt)+'</div><div class="msg ai typing" id="typ"><i></i><i></i><i></i></div>';
+      inp.value="";
+      window.scrollTo(0,document.body.scrollHeight);
+      setTimeout(function(){
+        S.chat.push({r:"ai",t:mentorReply(txt)}); save(); render();
+      },700);
+    }
+    return;
+  }
+
+  /* you */
+  if(a==="pay"){
+    openSheet('<div style="text-align:center;padding:6px 0 4px">'
+      +'<div style="font-weight:800;font-size:19px;letter-spacing:-.4px">SkillUp Pro</div>'
+      +'<div style="font-size:30px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px">₹199<span style="font-size:14px;font-weight:600;color:#6b7280">/month</span></div>'
+      +'<div class="small muted" style="margin-bottom:16px">Cancel anytime</div></div>'
+      +'<div class="card" style="background:#fafaff;box-shadow:none">'
+      +'<div class="small" style="line-height:1.9">Unlimited mentor chat<br>Project code review<br>Resume review<br>Priority roadmap rebuilds</div></div>'
+      +'<button class="btn block" style="margin-top:16px" data-act="pay-now">Pay with Razorpay</button>'
+      +'<button class="btn line block" style="margin-top:9px" data-act="close-sheet">Not now</button>'
+      +'<div class="tiny muted" style="text-align:center;margin-top:12px">Demo only — no real payment is taken in this prototype.</div>');
+    return;
+  }
+  if(a==="pay-now"){
+    closeSheet();
+    toast("Demo: Razorpay checkout would open here");
+    return;
+  }
+  if(a==="export"){
+    var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+    var link=document.createElement("a");
+    link.href=URL.createObjectURL(blob); link.download="skillup-ai-backup.json";
+    document.body.appendChild(link); link.click(); link.remove();
+    return;
+  }
+  if(a==="reset"){
+    if(confirm("Start over? This clears your roadmap and progress on this device.")){
+      localStorage.removeItem(KEY); S=blank(); OB={step:0,skill:"",level:"",hours:"",goal:""}; tab="home"; render();
+    }
+    return;
+  }
+});
+
+function generateRoadmap(){
+  var h='<div style="text-align:center;padding:30px 0 10px"><div class="spin"></div>'
+    +'<div style="font-weight:800;font-size:17px;margin:18px 0 6px;letter-spacing:-.3px">Building your roadmap</div>'
+    +'<div class="small muted" id="genmsg">Analysing your starting point…</div></div>';
+  openSheet(h);
+  var msgs=["Analysing your starting point…","Choosing the right order of topics…","Adding projects you can show…","Planning around "+(OB.hours||"5")+" hours a week…"];
+  var i=0;
+  var t=setInterval(function(){
+    i++;
+    var e=document.getElementById("genmsg");
+    if(e && msgs[i]) e.textContent=msgs[i];
+  },420);
+  setTimeout(function(){
+    clearInterval(t);
+    S.roadmap=buildRoadmap(OB.skill,OB.hours);
+    S.profile.skill=OB.skill; S.profile.level=OB.level; S.profile.hours=OB.hours; S.profile.goal=OB.goal;
+    S.done={}; S.chat=[]; tab="home"; save(); closeSheet(); render();
+    toast("Roadmap ready — 12 steps");
+  },1750);
+}
+
+window.addEventListener("scroll",function(){
+  var tb=document.getElementById("topbar");
+  if(tb) tb.classList.toggle("scrolled",window.scrollY>4);
+},{passive:true});
+
+render();
+</script>
+</body>
+</html>
