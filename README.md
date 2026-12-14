@@ -1,6 +1,6 @@
 # SkillUp AI — Flutter app
 
-[![Build APK](https://github.com/panchalsomnath754-dev/skillup-ai/actions/workflows/build-apk.yml/badge.svg)](https://github.com/panchalsomnath754-dev/skillup-ai/actions/workflows/build-apk.yml)
+[![Build APK](https://github.com/panchalsomnath754-dev/skillup-ai-v0.2/actions/workflows/build-apk.yml/badge.svg)](https://github.com/panchalsomnath754-dev/skillup-ai-v0.2/actions/workflows/build-apk.yml)
 
 A career app for students and beginners: pick one skill, get a personalised
 AI roadmap from zero to job-ready, tick off steps, and ask a mentor when stuck.
